@@ -1,0 +1,57 @@
+.story {
+  height: 100dvh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  align-content: center;
+  text-align: center;
+  padding: 24px;
+  cursor: pointer;
+}
+.tone0 { background: #2b0b3a; }
+.tone1 { background: #5a0f2e; }
+.tone2 { background: #0d2b45; }
+.tone3 { background: #123524; }
+.story section {
+  display: grid;
+  gap: 16px;
+  animation: up 0.7s ease both;
+  font-size: 1.2rem;
+}
+.story h1 {
+  font-size: clamp(2.6rem, 13vw, 6rem);
+}
+.btn {
+  position: fixed;
+  bottom: 28px;
+  justify-self: center;
+  font: inherit;
+  padding: 12px 16px;
+  border-radius: 999px;
+  border: 1px solid #ff5c95;
+  background: #ff5c95;
+  color: #1a0711;
+  cursor: pointer;
+}
+.progress {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  gap: 4px;
+}
+.progress span {
+  flex: 1;
+  height: 3px;
+  background: #fff3;
+}
+.progress span.on {
+  background: #fff;
+}
+@keyframes up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+}
