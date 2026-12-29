@@ -227,7 +227,11 @@ export default function Mosaic({ intro, message }) {
       }
       const images = valid.map((v) => v.img);
       const validNames = valid.map((v) => v.name);
-      if (!alive || images.length === 0) return;
+      if (!alive) return;
+      if (images.length === 0) {
+        setStatus("Chobi load hoyni");
+        return;
+      }
 
       const slowPhone =
         window.innerWidth < 700 ||
@@ -346,7 +350,10 @@ export default function Mosaic({ intro, message }) {
       setStatus("ready");
     }
 
-    build().catch(() => alive && setStatus("Chobi load hoyni"));
+    build().catch((err) => {
+      console.error("Mosaic load failed:", err);
+      if (alive) setStatus("Chobi load hoyni");
+    });
 
     return () => {
       alive = false;
