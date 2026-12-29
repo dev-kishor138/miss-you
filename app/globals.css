@@ -1,2 +1,65 @@
-* { box-sizing: border-box; margin: 0; }
-body { background: #0b0710; color: #ffe8f1; font-family: system-ui, sans-serif; }
+:root {
+  --bg: #140A14;
+  --surface: #24121F;
+  --surface-elevated: #2D1727;
+  --rose: #E8638C;
+  --rose-soft: rgba(232, 99, 140, 0.22);
+  --rose-glow: rgba(232, 99, 140, 0.36);
+  --gold: #E9C27D;
+  --gold-soft: rgba(233, 194, 125, 0.16);
+  --text: #FBF1EA;
+  --muted: #BBA3AE;
+  --border: rgba(232, 99, 140, 0.28);
+  --border-gold: rgba(233, 194, 125, 0.3);
+
+  --font-display: var(--font-heading), var(--font-bangla), Georgia, serif;
+  --font-sans: var(--font-body), var(--font-bangla), system-ui, sans-serif;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  --radius-card: 20px;
+  --radius-pill: 999px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+input,
+textarea,
+select {
+  font-size: 16px;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

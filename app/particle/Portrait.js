@@ -33,7 +33,9 @@ export default function Portrait({ intro, message }) {
       const data = o.getImageData(0, 0, w, h).data;
 
       // phone e kom particle, computer e beshi
-      const max = W < 700 ? 7000 : 14000;
+      const slowPhone =
+        W < 700 || (typeof navigator !== "undefined" && navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
+      const max = slowPhone ? (W < 700 ? 5000 : 8000) : 14000;
       let solid = 0;
       for (let i = 3; i < data.length; i += 4) if (data[i] > 128) solid++;
       const gap = Math.max(2, Math.sqrt(solid / max));

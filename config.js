@@ -2,19 +2,19 @@
 export const config = {
   particle: {
     intro: "Tap to see something special",
-    message: "Happy New Year! I love you ❤️",
+    message: "I love you Mimu ❤️",
   },
   mosaic: {
     intro: "Tap to see something special",
     message: "Amader protita memory diye toiri tumi ❤️",
   },
   magic: {
-    name: "Tumi", // or naam likho (Bangla o cholbe)
+    name: "Mimu", // or naam likho (Bangla o cholbe)
     intro: "Start the magic",
   },
   string: {
     intro: "Tap to see something special",
-    message: "Ek sutay bandha ❤️",
+    message: "Ek ta sutay bandha ❤️",
   },
   recap: {
     finalMessage: "2027 e aro onek golpo hobe. I love you, Mimu 🤍",

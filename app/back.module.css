@@ -1,18 +1,31 @@
 .back {
   position: fixed;
-  top: 22px;
-  left: 14px;
-  z-index: 20;
-  padding: 8px 14px;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 92, 149, 0.55);
-  background: rgba(11, 7, 16, 0.72);
-  color: #ffe8f1;
+  top: calc(20px + env(safe-area-inset-top));
+  left: calc(14px + env(safe-area-inset-left));
+  z-index: 25;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: rgba(36, 18, 31, 0.82);
+  color: var(--text);
   text-decoration: none;
   font-size: 0.9rem;
-  backdrop-filter: blur(6px);
+  font-weight: 500;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
 }
+
 .back:hover {
-  border-color: #ff5c95;
-  background: rgba(255, 92, 149, 0.2);
+  border-color: var(--rose);
+  background: var(--surface-elevated);
+}
+
+.back:active {
+  transform: scale(0.97);
 }

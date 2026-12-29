@@ -29,11 +29,16 @@ export default function Magic({ name: displayName, intro }) {
     const camera = new THREE.PerspectiveCamera(60, 1, 0.1, 100);
     camera.position.z = 4;
 
-    const pos = new Float32Array(COUNT * 3);
-    const col = new Float32Array(COUNT * 3);
-    const target = new Float32Array(COUNT * 3);
-    const goal = new Float32Array(COUNT * 3);
-    const vel = new Float32Array(COUNT * 3);
+    const slowPhone =
+      window.innerWidth < 700 ||
+      (typeof navigator !== "undefined" && navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
+    const activeCount = slowPhone ? 2200 : COUNT;
+
+    const pos = new Float32Array(activeCount * 3);
+    const col = new Float32Array(activeCount * 3);
+    const target = new Float32Array(activeCount * 3);
+    const goal = new Float32Array(activeCount * 3);
+    const vel = new Float32Array(activeCount * 3);
     const geometry = new THREE.BufferGeometry();
     geometry.setAttribute("position", new THREE.BufferAttribute(pos, 3));
     geometry.setAttribute("color", new THREE.BufferAttribute(col, 3));
@@ -59,11 +64,11 @@ export default function Magic({ name: displayName, intro }) {
     let current = "", burst = 0, frame;
 
     function setShape(kind) {
-      for (let i = 0; i < COUNT; i++) {
+      for (let i = 0; i < activeCount; i++) {
         let p;
         if (kind === "name" && name.length) {
           const [x, y] = name[i % name.length];
-          p = [x, y, 0, i % 2 ? 0xffd1e3 : 0xff5c95];
+          p = [x, y, 0, i % 2 ? 0xfbf1ea : 0xe8638c];
         } else p = (kind === "heart" ? heart : kind === "flower" ? flower : cloud)(i);
         target.set([p[0], p[1], p[2]], i * 3);
         color.set(p[3]).toArray(goal, i * 3);
@@ -75,7 +80,7 @@ export default function Magic({ name: displayName, intro }) {
       const centers = Array.from({ length: 7 }, () => [
         (Math.random() - 0.5) * 2 * scale, Math.random() * 1.8 - 0.4, color.setHSL(Math.random(), 1, 0.6).clone(),
       ]);
-      for (let i = 0; i < COUNT; i++) {
+      for (let i = 0; i < activeCount; i++) {
         const [x, y, c] = centers[i % 7];
         const a = Math.random() * Math.PI * 2, s = Math.random() * 0.028;
         pos.set([x, y, 0], i * 3);
@@ -93,7 +98,7 @@ export default function Magic({ name: displayName, intro }) {
       }
       if (kind === "fireworks") {
         if (time > burst) { firework(); burst = time + 1400; }
-        for (let k = 0; k < COUNT * 3; k++) {
+        for (let k = 0; k < activeCount * 3; k++) {
           vel[k] *= 0.975;
           if (k % 3 === 1) vel[k] -= 0.00025;
           pos[k] += vel[k];
@@ -101,7 +106,7 @@ export default function Magic({ name: displayName, intro }) {
         }
       } else {
         const beat = kind === "heart" ? 1 + 0.06 * Math.sin(time / 160) : 1;
-        for (let k = 0; k < COUNT * 3; k++) {
+        for (let k = 0; k < activeCount * 3; k++) {
           pos[k] += (target[k] * scale * beat - pos[k]) * 0.07;
           col[k] += (goal[k] - col[k]) * 0.07;
         }
